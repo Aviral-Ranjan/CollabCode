@@ -7,6 +7,30 @@ const io = require('socket.io')(server)
 
 const port = process.env.PORT || 3000;
 
+// connection handler
+io.on('connection', (socket)=>{
+    console.log('A client connected');
+
+    // message handler
+    socket.on('chat message', (msg)=>{
+        console.log('Message received: ', msg)
+        //broadcast
+        io.emit('chat message ', msg)
+    })
+
+    //handle disconnect
+    socket.on('disconnect', ()=>{
+        console.log('A client disconnected');     
+    })
+    
+})
+
+
+
+
+
+
+
 httpServer.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
 })
