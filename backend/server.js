@@ -2,14 +2,20 @@ const express = require('express');
 require('dotenv').config();
 const app = express();
 const http = require('http')
-const httpServer = http.createServer(app);
-const cors = require('cors')
 
+const cors = require('cors')
+app.use(cors({
+    origin: 'http://localhost:5173'
+}))
+const httpServer = http.createServer(app);
 const port = process.env.PORT || 3000;
 
-app.use(cors())
 
-const io = require('socket.io')(httpServer)
+const io = require('socket.io')(httpServer, {
+    cors: {
+        origin: `http://localhost:${port}/`
+    }
+})
 
 // connection handler
 io.on('connection', (socket)=>{
@@ -17,7 +23,7 @@ io.on('connection', (socket)=>{
 
     // message handler
     socket.on('chat message', (msg)=>{
-        console.log('Message received: ', msg)
+        console.log('Message received: ', msg) 
         //broadcast
         io.emit('chat message ', msg)
     })
