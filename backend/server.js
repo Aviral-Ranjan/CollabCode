@@ -3,9 +3,13 @@ require('dotenv').config();
 const app = express();
 const http = require('http')
 const httpServer = http.createServer(app);
-const io = require('socket.io')(server)
+const cors = require('cors')
 
 const port = process.env.PORT || 3000;
+
+app.use(cors())
+
+const io = require('socket.io')(httpServer)
 
 // connection handler
 io.on('connection', (socket)=>{
@@ -21,15 +25,8 @@ io.on('connection', (socket)=>{
     //handle disconnect
     socket.on('disconnect', ()=>{
         console.log('A client disconnected');     
-    })
-    
+    })  
 })
-
-
-
-
-
-
 
 httpServer.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
