@@ -4,9 +4,12 @@ import CodeEditorPage from "./screens/CodeEditorPage"
 import RootLayout from "./components/RootLayout"
 import JoinPage from "./screens/JoinPage"
 import CreateRoomPage from "./screens/CreateRoomPage"
-
+import { io } from 'socket.io-client'
+const socket = io('http://localhost:4000')
 function App() {
-
+  socket.on('connect', ()=>{
+    console.log('Connected to Server');
+  })
   return (
     <BrowserRouter>
       <Routes>
