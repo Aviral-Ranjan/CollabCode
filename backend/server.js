@@ -13,19 +13,25 @@ const port = process.env.PORT || 3000;
 
 const io = require('socket.io')(httpServer, {
     cors: {
-        origin: `http://localhost:${port}/`
+        origin: `http://localhost:5173`
     }
 })
 
 // connection handler
 io.on('connection', (socket)=>{
-    console.log('A client connected');
+    console.log(`A client connected with id ${socket.id}`);
+
+    // joining room
+    socket.on('join_room', (room)=>{
+        socket.join(room)
+        console.log(`Client with id ${socket.id} joined room ${room}`)
+    })
 
     // message handler
     socket.on('chat message', (msg)=>{
         console.log('Message received: ', msg) 
         //broadcast
-        io.emit('chat message ', msg)
+        socket.to(msg.room).emit('chat message ', msg)
     })
 
     //handle disconnect
