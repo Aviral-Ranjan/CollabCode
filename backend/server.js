@@ -20,7 +20,7 @@ const io = require('socket.io')(httpServer, {
 
 io.on('connection', (socket)=>{
     console.log(`A client connected with id ${socket.id}`);
-
+    
     // joining room
     socket.on('join_room', (room)=>{
         socket.join(room)

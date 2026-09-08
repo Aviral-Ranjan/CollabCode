@@ -1,5 +1,5 @@
 export default function Button({text}){
     return(
-        <button className="btn">{text}</button>
+        <button onClick={sendData} className="btn">{text}</button>
     )
 }
