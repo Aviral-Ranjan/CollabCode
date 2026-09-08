@@ -11,14 +11,13 @@ app.use(cors({
 const httpServer = http.createServer(app);
 const port = process.env.PORT || 3000;
 
-
 const io = require('socket.io')(httpServer, {
     cors: {
         origin: `http://localhost:5173`
     }
 })
 
-// connection handler
+
 io.on('connection', (socket)=>{
     console.log(`A client connected with id ${socket.id}`);
 
