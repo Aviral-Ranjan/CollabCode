@@ -2,8 +2,9 @@ const express = require('express');
 require('dotenv').config();
 const app = express();
 const http = require('http')
-
+const { connectDB } = require('./src/config/db')
 const cors = require('cors')
+connectDB();
 app.use(cors({
     origin: 'http://localhost:5173'
 }))
