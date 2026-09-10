@@ -3,9 +3,15 @@ import MonacoEditor from "../components/MonacoEditor";
 import { io } from 'socket.io-client'
 import '../styles/codeEditorPageStyle.css'
 import { useParams } from "react-router";
-const socket = io('http://localhost:3000')
+import { useEffect, useRef } from "react";
+
 
 export default function CodeEditorPage(){
+    const socketRef = useRef(null)
+    useEffect(()=>{
+        socketRef.current = io('http://localhost:3000')
+    }, [])
+    const socket = socketRef.current
     const params = useParams()
     socket.on('connect', ()=>{
         console.log('Connected to Server');

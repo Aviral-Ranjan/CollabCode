@@ -19,12 +19,15 @@ export default function MonacoEditor(){
             value: 'someHTMLCodeExample',
         },
     };
-    const [fileName, setFileName] = useState('index.js')
+    const [fileName, setFileName] = useState('index.js')    
     const file = files[fileName];
     console.log(file)
+    function handleEditorChange(){
+        socket
+    }
     return(
         <>
-        <Editor width="75vw" height="85vh" theme="vs-dark" language={file.language} value={file.value} />
+        <Editor onChange={handleEditorChange} width="75vw" height="85vh" theme="vs-dark" language={file.language} value={file.value} />
         </>
     )
 }
