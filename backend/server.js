@@ -23,10 +23,10 @@ io.on('connection', (socket)=>{
     console.log(`A client connected with id ${socket.id}`);
     
     // joining room
-    socket.on('join_room', (room)=>{
-        socket.join(room)
-        socket['room'] = room;
-        console.log(`Client with id ${socket.id} joined room ${room}`)
+    socket.on('join_room', (obj)=>{
+        socket.join(obj.roomID)
+        socket['room'] = roomID;
+        console.log(`Client with username ${obj.userName} joined room ${obj.roomID}`)
     })
 
     // message handler

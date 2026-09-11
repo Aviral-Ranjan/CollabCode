@@ -23,7 +23,7 @@ export default function MonacoEditor(){
     const file = files[fileName];
     console.log(file)
     function handleEditorChange(){
-        socket
+        
     }
     return(
         <>
