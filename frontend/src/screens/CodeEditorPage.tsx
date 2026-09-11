@@ -1,4 +1,4 @@
-import Button from "../components/Button";
+
 import MonacoEditor from "../components/MonacoEditor";
 import { io } from 'socket.io-client'
 import '../styles/codeEditorPageStyle.css'
@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 
 
 export default function CodeEditorPage(){
-    const socketRef = useRef(null)
+    const socketRef = useRef Socket<DefaultEventsMap, DefaultEventsMap>(null)
     useEffect(()=>{
         socketRef.current = io('http://localhost:3000')
     }, [])
@@ -24,7 +24,7 @@ export default function CodeEditorPage(){
                     <div>User-1</div>
                 </div>
                 
-                <div><Button text="Share" /></div>
+                <div><button className="btn">Share</button></div>
             </div>
             <div className="code-editor"><MonacoEditor /></div>
         </div>

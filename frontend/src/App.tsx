@@ -13,7 +13,7 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="create" element={<CreateRoomPage />} />
           <Route path="join" element={<JoinPage />} />
-          <Route path="join/:roomId" element={<CodeEditorPage />} />
+          <Route path="join/:roomId/lang/:langauge" element={<CodeEditorPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
