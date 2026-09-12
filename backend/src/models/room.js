@@ -6,8 +6,8 @@ const roomSchema = new mongoose.Schema({
         required: true,
         unique: true
     },
-    clients:{
-        type: [String],
+    language:{
+        type: String,
         required: true
     }
 })
