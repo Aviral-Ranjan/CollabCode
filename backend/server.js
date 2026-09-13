@@ -11,6 +11,8 @@ app.use(cors({
 const httpServer = http.createServer(app);
 const port = process.env.PORT || 3000;
 
+app.use(express.json())
+
 const io = require('socket.io')(httpServer, {
     cors: {
         origin: `http://localhost:5173`
@@ -41,6 +43,10 @@ io.on('connection', (socket)=>{
         console.log('A client disconnected');     
     })  
 })
+
+
+
+app.use('/create', createRoomRoute)
 
 httpServer.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
