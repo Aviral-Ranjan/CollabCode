@@ -2,7 +2,7 @@ const express = require('express')
 const { nanoid } = require('nanoid')
 const router = express.Router()
 const roomModel = require('../models/room')
-const { default: roomDataValid } = require('../services/dataValidation')
+const roomDataValid = require('../services/dataValidation')
 
 router.post('/', async (req,res)=>{
     const language = req.body.language

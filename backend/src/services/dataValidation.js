@@ -5,7 +5,7 @@ const roomDataValid = z.object({
     language: z.string().min(1)
 })
 
-export default roomDataValid
+module.exports = roomDataValid
 
 
 
