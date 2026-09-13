@@ -4,6 +4,7 @@ const app = express();
 const http = require('http')
 const { connectDB } = require('./src/config/db')
 const cors = require('cors')
+const createRoomRoute = require('./src/routes/createRoomRoute')
 connectDB();
 app.use(cors({
     origin: 'http://localhost:5173'
@@ -47,6 +48,8 @@ io.on('connection', (socket)=>{
 
 
 app.use('/create', createRoomRoute)
+app.use('/join', joinRoomRoute)
+
 
 httpServer.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
