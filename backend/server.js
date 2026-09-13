@@ -5,6 +5,7 @@ const http = require('http')
 const { connectDB } = require('./src/config/db')
 const cors = require('cors')
 const createRoomRoute = require('./src/routes/createRoomRoute')
+const joinRoomRoute = require('./src/routes/joinRoomRoute')
 connectDB();
 app.use(cors({
     origin: 'http://localhost:5173'
