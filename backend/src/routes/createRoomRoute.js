@@ -21,7 +21,10 @@ router.post('/', async (req,res)=>{
     else{
         // storing into DB
         try{
-            const response = await roomModel.create(result.data)
+            const response = await roomModel.create({
+                roomId: result.data.roomId,
+                language: result.data.language
+            })
         }catch(error){
             res.status(401).json({
                 message: error
