@@ -5,6 +5,7 @@ import '../styles/homePageStyle.css'
 import { useNavigate } from "react-router";
 export default function JoinPage(){
     const roomId = localStorage.getItem("roomId")
+    const language = localStorage.getItem("language")
     const userNameRef = useRef<HTMLInputElement>(null)
     const navigate = useNavigate()
     function joinRoom(){
@@ -15,7 +16,7 @@ export default function JoinPage(){
             alert('Some fields are missing')
             return
         }
-        navigate(`/join/${roomId}/lang/`)  
+        navigate(`/join/${roomId}/lang/${language}`)  
     }
     return(
         <div>

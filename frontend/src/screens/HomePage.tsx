@@ -15,6 +15,7 @@ export default function HomePage(){
             })
             if(response.status === 200){
                 const language = response.data.language
+                localStorage.setItem("roomId", roomIdRef.current.value)
                 localStorage.setItem("language", language)
 
                 navigate('/join')
