@@ -6,6 +6,7 @@ const { connectDB } = require('./src/config/db')
 const cors = require('cors')
 const createRoomRoute = require('./src/routes/createRoomRoute')
 const joinRoomRoute = require('./src/routes/joinRoomRoute')
+const deleteRoomRoute = require('./src/routes/deleteRoomRoute')
 connectDB();
 app.use(cors({
     origin: 'http://localhost:5173'
@@ -50,7 +51,7 @@ io.on('connection', (socket)=>{
 
 app.use('/create', createRoomRoute)
 app.use('/join', joinRoomRoute)
-
+app.use('/delete', deleteRoomRoute)
 
 httpServer.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
