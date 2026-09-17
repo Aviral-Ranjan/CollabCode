@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import Heading from "../components/Heading";
 import '../styles/homePageStyle.css'
-
+import axios from "axios";
+import { useNavigate } from "react-router";
 export default function CreateRoomPage(){
+    const navigate = useNavigate()
     const userNameRef = useRef<HTMLInputElement>(null)
     const [language, setLanguage] = useState(null)
     function handleLanguageChange(e){
@@ -10,10 +12,21 @@ export default function CreateRoomPage(){
     }
     const languages = [{langauge: 'html'}, {langauge: 'javascript'}, {langauge: 'typescript'}, {langauge: 'java'}, {langauge: 'python'}, {langauge: 'c'}, {langauge: 'cpp'}, {langauge: 'ruby'}, {langauge: 'golang'}]
     
-    function createRoom(){
+    async function createRoom(){
         if(language && userNameRef.current?.value){
             localStorage.setItem('language', language)
             localStorage.setItem('userName', userNameRef.current.value)
+
+            const response = await axios.post("http://localhost:3000/create",{
+                language: language
+            })
+            if(response.status == 200){
+                const roomId = response.data.roomId
+                navigate(`/join/${roomId}/lang/${language}`)
+            }
+        }
+        else{
+            alert("One or more fields are missing")
         }
     }
 

@@ -31,7 +31,8 @@ router.post('/', async (req,res)=>{
             })
         }
         res.status(200).json({
-            message: "Successfully created a room"
+            message: "Successfully created a room",
+            roomId: roomId
         })
         
     }
