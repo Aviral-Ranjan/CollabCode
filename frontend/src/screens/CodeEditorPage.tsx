@@ -1,22 +1,28 @@
 
 import MonacoEditor from "../components/MonacoEditor";
-import { io } from 'socket.io-client'
+import { io, Socket } from 'socket.io-client'
 import '../styles/codeEditorPageStyle.css'
-import { useParams } from "react-router";
 import { useEffect, useRef } from "react";
 
 
 export default function CodeEditorPage(){
-    const socketRef = useRef Socket<DefaultEventsMap, DefaultEventsMap>(null)
+    const socketRef = useRef<Socket>(null)
+    const userName = localStorage.getItem('userName')
+    const roomId = localStorage.getItem('roomId')
     useEffect(()=>{
         socketRef.current = io('http://localhost:3000')
+        socketRef.current.on('connect', ()=>{
+            console.log('Connected to Server');
+        })
+
+        socketRef.current.emit('join_room', { roomId: `${roomId}`, userName: `${userName}` });
+
+        return()=>{
+            socketRef.current?.disconnect();
+        }
     }, [])
-    const socket = socketRef.current
-    const params = useParams()
-    socket.on('connect', ()=>{
-        console.log('Connected to Server');
-    })
-    socket.emit('join_room', { roomId: `${params.roomId}`, userName: `${localStorage.getItem('userName')}` });
+    
+
     return(
         <div className="editor-page">
             <div className="users-section">

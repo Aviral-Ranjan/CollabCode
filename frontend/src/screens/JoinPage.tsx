@@ -16,7 +16,7 @@ export default function JoinPage(){
             alert('Some fields are missing')
             return
         }
-        navigate(`/join/${roomId}/lang/${language}`)  
+        navigate(`/join/${roomId}/lang/${language}`)
     }
     return(
         <div>

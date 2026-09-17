@@ -22,6 +22,7 @@ export default function CreateRoomPage(){
             })
             if(response.status === 200){
                 const roomId = response.data.roomId
+                localStorage.setItem("roomId", roomId)
                 navigate(`/join/${roomId}/lang/${language}`)
             }
         }
