@@ -16,28 +16,28 @@ export default function RootLayout(){
                 {/* top right */}
                 <div className="
                 absolute
-                -right-100
-                -top-50
+                -right-150
+                -top-90
                 h-[700px]
                 w-[1000px]
                 rounded-full
                 bg-gradient-to-br
-                from-white/20
-                via-purple-100/10
+                from-purple-200/20
+                via-violet-100/10
                 to-transparent
                 blur-[200px]
                 " />
                 {/* bottom left */}
                 <div className="
                 absolute
-                -left-100
-                -bottom-50
+                -left-150
+                -bottom-80
                 h-[700px]
                 w-[1000px]
                 rounded-full
                 bg-gradient-to-br
-                from-white/20
-                via-purple-100/10
+                from-purple-200/20
+                via-blue-100/10
                 to-transparent
                 blur-[200px]
                 " />

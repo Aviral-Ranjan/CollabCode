@@ -9,13 +9,14 @@ export default function HomePage(){
     const roomIdRef = useRef<HTMLInputElement>(null)
 
     async function validateRoomId(){
-        if(roomIdRef.current?.value){
+        const roomId = roomIdRef.current?.value
+        if(roomId){
             const response = await axios.post('http://localhost:3000/join', {
-                roomId: roomIdRef.current.value
+                roomId: roomId
             })
             if(response.status === 200){
                 const language = response.data.language
-                localStorage.setItem("roomId", roomIdRef.current.value)
+                localStorage.setItem("roomId", roomId)
                 localStorage.setItem("language", language)
 
                 navigate('/join')
@@ -30,6 +31,10 @@ export default function HomePage(){
         
     }
 
+    function createPage(){
+        navigate('/create')
+    }
+
     return(
         <>
             <Heading />
@@ -39,7 +44,7 @@ export default function HomePage(){
                     <button className='btn' onClick={validateRoomId}>Submit</button>
                 </div>
                 <div style={{color: '#898989'}}>Or</div>
-                <button className='btn'>Create a Room</button>
+                <button onClick={createPage} className='btn'>Create a Room</button>
             </div>
         </>
     )
