@@ -20,7 +20,7 @@ export default function CreateRoomPage(){
             const response = await axios.post("http://localhost:3000/create",{
                 language: language
             })
-            if(response.status == 200){
+            if(response.status === 200){
                 const roomId = response.data.roomId
                 navigate(`/join/${roomId}/lang/${language}`)
             }

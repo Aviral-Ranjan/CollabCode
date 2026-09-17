@@ -2,7 +2,7 @@ const express = require('express')
 const router = express.Router()
 const roomModel = require('../models/room')
 
-router.get('/', async (req,res)=>{
+router.post('/', async (req,res)=>{
     //check the roomId
     const roomId = req.body.roomId
     //check in DB

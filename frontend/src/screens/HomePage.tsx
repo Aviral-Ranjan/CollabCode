@@ -1,8 +1,31 @@
+import { useRef } from 'react'
 import Heading from '../components/Heading'
 import '../styles/homePageStyle.css'
+import axios from 'axios'
+import { useNavigate } from 'react-router'
 export default function HomePage(){
    
-    function validateRoomId(){
+    const navigate = useNavigate()
+    const roomIdRef = useRef<HTMLInputElement>(null)
+
+    async function validateRoomId(){
+        if(roomIdRef.current?.value){
+            const response = await axios.post('http://localhost:3000/join', {
+                roomId: roomIdRef.current.value
+            })
+            if(response.status === 200){
+                const language = response.data.language
+                localStorage.setItem("language", language)
+
+                navigate('/join')
+            }
+            else{
+                alert("Room with this ID does not exists!!")
+            }
+        }
+        else{
+            alert("Room ID cannot be empty")
+        }
         
     }
 
@@ -11,7 +34,7 @@ export default function HomePage(){
             <Heading />
             <div className='intent-box'>
                 <div className='lol'>
-                    <input type="text" id="room-id" placeholder="Enter Room Id" />
+                    <input ref={roomIdRef} type="text" id="room-id" placeholder="Enter Room Id" />
                     <button className='btn' onClick={validateRoomId}>Submit</button>
                 </div>
                 <div style={{color: '#898989'}}>Or</div>
