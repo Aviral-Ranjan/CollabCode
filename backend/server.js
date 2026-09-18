@@ -29,9 +29,9 @@ io.on('connection', (socket)=>{
     
     // joining room
     socket.on('join_room', (obj)=>{
-        socket.join(obj.roomID)
-        socket['room'] = roomID;
-        console.log(`Client with username ${obj.userName} joined room ${obj.roomID}`)
+        socket.join(obj.roomId)
+        socket['room'] = obj.roomId;
+        console.log(`Client with username ${obj.userName} joined room ${obj.roomId}`)
     })
 
     // message handler

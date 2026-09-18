@@ -11,18 +11,19 @@ export default function HomePage(){
     async function validateRoomId(){
         const roomId = roomIdRef.current?.value
         if(roomId){
-            const response = await axios.post('http://localhost:3000/join', {
-                roomId: roomId
-            })
-            if(response.status === 200){
+            try{
+                const response = await axios.post('http://localhost:3000/join', {
+                    roomId: roomId
+                })
                 const language = response.data.language
                 localStorage.setItem("roomId", roomId)
                 localStorage.setItem("language", language)
 
                 navigate('/join')
-            }
-            else{
+
+            }catch(e){
                 alert("Room with this ID does not exists!!")
+                console.log(e)
             }
         }
         else{

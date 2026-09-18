@@ -8,7 +8,7 @@ export default function MonacoEditor(){
     }
     return(
         <>
-        <Editor onChange={handleEditorChange} width="75vw" height="85vh" theme="vs-dark" language={file} value="write here...." />
+        <Editor onChange={handleEditorChange} width="75vw" height="85vh" theme="vs-dark" language={file} value="// write here...." />
         </>
     )
 }
