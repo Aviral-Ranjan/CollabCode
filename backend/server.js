@@ -37,6 +37,7 @@ io.on('connection', (socket)=>{
     // code handler
     socket.on('code_change', (code)=>{
         //broadcast
+        console.log(code)
         socket.to(code.roomId).emit('code', code.msg)
     })
 

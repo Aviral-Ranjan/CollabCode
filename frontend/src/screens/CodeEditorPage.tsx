@@ -7,8 +7,8 @@ import { useEffect, useRef } from "react";
 
 export default function CodeEditorPage(){
     const socketRef = useRef<Socket>(null)
-    const userName = localStorage.getItem('userName')
-    const roomId = localStorage.getItem('roomId')
+    const userName = localStorage.getItem('userName')!
+    const roomId = localStorage.getItem('roomId')!
     useEffect(()=>{
         socketRef.current = io('http://localhost:3000')
         socketRef.current.on('connect', ()=>{
@@ -22,6 +22,9 @@ export default function CodeEditorPage(){
         }
     }, [])
     
+    function copyFn(){
+        navigator.clipboard.writeText(roomId)
+    }
 
     return(
         <div className="editor-page">
@@ -30,7 +33,7 @@ export default function CodeEditorPage(){
                     <div>User-1</div>
                 </div>
                 
-                <div><button className="btn">Share</button></div>
+                <div><button onClick={copyFn} className="btn">Share</button></div>
             </div>
             <div className="code-editor"><MonacoEditor socketRef={socketRef} /></div>
         </div>
