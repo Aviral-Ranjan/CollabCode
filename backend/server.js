@@ -34,11 +34,10 @@ io.on('connection', (socket)=>{
         console.log(`Client with username ${obj.userName} joined room ${obj.roomId}`)
     })
 
-    // message handler
-    socket.on('chat message', (msg)=>{
-        console.log('Message received: ', msg) 
+    // code handler
+    socket.on('code_change', (code)=>{
         //broadcast
-        socket.to(msg.room).emit('chat message ', msg)
+        socket.to(code.roomId).emit('code', code.msg)
     })
 
     //handle disconnect

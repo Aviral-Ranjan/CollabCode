@@ -32,7 +32,7 @@ export default function CodeEditorPage(){
                 
                 <div><button className="btn">Share</button></div>
             </div>
-            <div className="code-editor"><MonacoEditor /></div>
+            <div className="code-editor"><MonacoEditor socketRef={socketRef} /></div>
         </div>
     )
 }
