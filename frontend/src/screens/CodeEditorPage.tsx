@@ -2,19 +2,20 @@
 import MonacoEditor from "../components/MonacoEditor";
 import { io, Socket } from 'socket.io-client'
 import '../styles/codeEditorPageStyle.css'
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 
 export default function CodeEditorPage(){
     const socketRef = useRef<Socket>(null)
     const userName = localStorage.getItem('userName')!
     const roomId = localStorage.getItem('roomId')!
+    const [isConnected, setIsConnected] = useState(false);
     useEffect(()=>{
         socketRef.current = io('http://localhost:3000')
         socketRef.current.on('connect', ()=>{
             console.log('Connected to Server');
+            setIsConnected(true)
         })
-
         socketRef.current.emit('join_room', { roomId: `${roomId}`, userName: `${userName}` });
 
         return()=>{
@@ -35,7 +36,8 @@ export default function CodeEditorPage(){
                 
                 <div><button onClick={copyFn} className="btn">Share</button></div>
             </div>
-            <div className="code-editor"><MonacoEditor socketRef={socketRef} /></div>
+            {isConnected && (<div className="code-editor"><MonacoEditor socketRef={socketRef} /></div>)}
+            
         </div>
     )
 }

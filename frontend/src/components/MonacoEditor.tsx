@@ -6,12 +6,14 @@ export default function MonacoEditor({ socketRef }){
     const file = localStorage.getItem("language")!   
     const roomId = localStorage.getItem("roomId")!
 
+    
     useEffect(()=>{
+
         socketRef.current?.on('code', (msg)=>{
-            console.log("We are even reaching here lol " + msg)
             setCode(msg)    
         })
-    },[socketRef])
+        
+    },[])
     
     function handleEditorChange(value){
         setCode(value)
